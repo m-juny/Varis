@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postal Nadal & Cap d'Any — Mireia</title>
+  <!-- Google Fonts: navideña -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0a0f1f;
+      --bg2: #0b1b2b;
+      --accent: #cf122d; /* toque cálido */
+      --gold: #ffd166;
+      --glow: #b3e1ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: #eef5ff;
+      background: radial-gradient(1200px 600px at 80% -10%, #0e1c31 0%, transparent 60%),
+                  radial-gradient(900px 500px at -20% 120%, #0b2238 0%, transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Sutil animación de fondo para dar vida sin consumir recursos */
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg) brightness(1); }
+      50% { filter: hue-rotate(10deg) brightness(1.05); }
+      100% { filter: hue-rotate(0deg) brightness(1); }
+    }
+    body { animation: bgShift 18s ease-in-out infinite; }
+
+    /* Capa de estrellas discretas */
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.25;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #ffffff77 50%, transparent 51%),
+        radial-gradient(1px 1px at 40% 80%, #ffffff66 50%, transparent 51%),
+        radial-gradient(1px 1px at 75% 30%, #ffffff77 50%, transparent 51%),
+        radial-gradient(1px 1px at 90% 60%, #ffffff66 50%, transparent 51%),
+        radial-gradient(1px 1px at 25% 50%, #ffffff99 50%, transparent 51%);
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.15; }
+      to { opacity: 0.35; }
+    }
+
+    /* Pantalla inicial */
+    #landing {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.65));
+      backdrop-filter: blur(2px);
+      z-index: 10;
+    }
+    .landing-box { text-align: center; padding: 24px 32px; }
+    .landing-title {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      margin: 0 0 10px;
+      background: linear-gradient(90deg, #fff, var(--gold), #fff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 10px #fff6, 0 0 20px #ffd16655, 0 0 40px #ffd16633;
+      animation: shine 2.4s linear infinite;
+    }
+    @keyframes shine {
+      0% { filter: drop-shadow(0 0 0 #fff0); }
+      50% { filter: drop-shadow(0 0 6px #ffd166aa) saturate(1.2); }
+      100% { filter: drop-shadow(0 0 0 #fff0); }
+    }
+    .gift {
+      font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .start-btn {
+      margin-top: 16px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, #cf122d, #ff6b6b);
+      box-shadow: 0 8px 24px rgba(207,18,45,0.35), inset 0 0 12px #fff3;
+      color: #fff; font-weight: 700; letter-spacing: 0.5px;
+      border: none; cursor: pointer; user-select: none;
+      transition: transform .1s ease, box-shadow .2s ease;
+    }
+    .start-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(207,18,45,0.45), inset 0 0 16px #fff4; }
+    .start-btn:active { transform: translateY(0); }
+
+    /* Área principal de la postal */
+    #card {
+      position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+    }
+
+    .title {
+      position: relative;
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(3rem, 9vw, 8rem);
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffe7a6, #fff, #c7f1ff, #ffe7a6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 18px #fff4, 0 0 38px #ffd16644, 0 0 48px #92ecff33;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+    @keyframes glowPulse { 0%,100% { filter: drop-shadow(0 0 0 #fff0); } 50% { filter: drop-shadow(0 0 8px #ffd166aa) brightness(1.06); } }
+
+    /* Firma */
+    .signature {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+      color: #c7d7ee; opacity: 0.85;
+      text-shadow: 0 1px 2px #0007;
+    }
+
+    /* Botones utilitarios */
+    .controls { position: fixed; top: 18px; right: 18px; display: flex; gap: 10px; }
+    .control-btn { background: #ffffff15; color: #fff; border: 1px solid #ffffff33; border-radius: 999px; padding: 8px 12px; cursor: pointer; backdrop-filter: blur(3px); }
+    .control-btn:hover { background: #ffffff25; }
+
+    /* Lluvia de emojis optimizada (CSS transform = GPU) */
+    #rain {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .emoji {
+      position: absolute;
+      top: -10%; left: var(--x);
+      font-size: var(--size);
+      transform: translate3d(0, -100%, 0) rotate(var(--rot));
+      filter: drop-shadow(0 2px 6px #0007);
+      will-change: transform;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-duration: var(--dur);
+      animation-delay: var(--delay);
+      animation-iteration-count: infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translate3d(0, -110%, 0) rotate(var(--rot)); opacity: 0; }
+      3%   { opacity: 1; }
+      100% { transform: translate3d(0, 110vh, 0) rotate(calc(var(--rot) + 180deg)); opacity: 0.95; }
+    }
+
+    /* Fuegos artificiales simples (canvas superpuesto) */
+    #fx { position: fixed; inset: 0; pointer-events: none; }
+
+    /* Accesibilidad: reducir movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      .emoji { animation-duration: calc(var(--dur) * 1.8); }
+      .title, .landing-title, body { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- Pantalla inicial -->
+  <section id="landing" aria-label="Pantalla inicial">
+    <div class="landing-box">
+      <h1 class="landing-title">Obra la teva postal <span class="gift">🎁</span></h1>
+      <button class="start-btn" id="startBtn" aria-label="Obrir postal">
+        <span>Començar</span> <span>▶</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Postal -->
+  <main id="card" aria-live="polite">
+    <h1 class="title">Feliç 2026</h1>
+    <div id="rain" aria-hidden="true"></div>
+    <canvas id="fx"></canvas>
+  </main>
+
+  <!-- Firma -->
+  <div class="signature">De part de: Mireia</div>
+
+  <!-- Audio -->
+  <audio id="bgm" preload="none" src="https://cdn.pixabay.com/download/audio/2025/11/15/audio_e82a97073f.mp3"></audio>
+
+  <!-- Controles -->
+  <div class="controls">
+    <button class="control-btn" id="muteBtn" aria-label="Silenciar/Activar so">🔈 Sonido</button>
+    <button class="control-btn" id="burstBtn" aria-label="Confeti extra">🎉 Confeti</button>
+  </div>
+
+  <script>
+    const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    const rain = document.getElementById('rain');
+    const fx = document.getElementById('fx');
+    const bgm = document.getElementById('bgm');
+    const startBtn = document.getElementById('startBtn');
+    const landing = document.getElementById('landing');
+    const muteBtn = document.getElementById('muteBtn');
+    const burstBtn = document.getElementById('burstBtn');
+
+    // Emojis de fin de año
+    const EMOJIS = ['🎉','🎆','🎊','🥂','✨','⭐','❄️','🎁','🎇','🪩'];
+
+    // Genera lluvia con CSS (GPU friendly)
+    function createRain(count = 70) {
+      const frag = document.createDocumentFragment();
+      const vw = 100;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'emoji';
+        el.textContent = EMOJIS[(Math.random() * EMOJIS.length) | 0];
+        const x = Math.random() * vw + 'vw';
+        const size = (Math.random() * 1.4 + 0.8).toFixed(2) + 'rem';
+        const dur = (Math.random() * 6 + 6).toFixed(2) + 's';
+        const delay = (Math.random() * 4).toFixed(2) + 's';
+        const rot = (Math.random() * 180 - 90).toFixed(1) + 'deg';
+        el.style.setProperty('--x', x);
+        el.style.setProperty('--size', size);
+        el.style.setProperty('--dur', dur);
+        el.style.setProperty('--delay', delay);
+        el.style.setProperty('--rot', rot);
+        frag.appendChild(el);
+      }
+      rain.appendChild(frag);
+    }
+
+    // Fuegos artificiales en canvas (ligeros)
+    const ctx = fx.getContext('2d');
+    function resizeCanvas() {
+      fx.width = Math.floor(window.innerWidth * dpr);
+      fx.height = Math.floor(window.innerHeight * dpr);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const bursts = [];
+    function spawnBurst(x, y, color) {
+      const count = 60;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2) * (i / count) + Math.random() * 0.2;
+        const speed = (Math.random() * 2 + 1.2) * dpr;
+        bursts.push({
+          x: x * dpr, y: y * dpr,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 60 + Math.random() * 20,
+          color: color || `hsl(${(Math.random()*360)|0} 80% 60%)`
+        });
+      }
+    }
+
+    function updateFX() {
+      ctx.clearRect(0, 0, fx.width, fx.height);
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const p = bursts[i];
+        p.life -= 1;
+        p.x += p.vx;
+        p.y += p.vy + 0.04 * dpr; // ligera gravedad
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        if (p.life <= 0) bursts.splice(i, 1);
+      }
+      requestAnimationFrame(updateFX);
+    }
+
+    // Lanzar bursts aleatorios
+    setInterval(() => {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.6;
+      spawnBurst(x, y);
+    }, 1400);
+
+    // Controles
+    muteBtn.addEventListener('click', () => {
+      bgm.muted = !bgm.muted;
+      muteBtn.textContent = bgm.muted ? '🔇 Silenciado' : '🔈 Sonido';
+    });
+
+    burstBtn.addEventListener('click', (e) => {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.5 + 50;
+      spawnBurst(x, y, 'hsl(350 90% 60%)'); // toque rojo festivo
+    });
+
+    // Inicio de la postal
+    function startPostal() {
+      createRain(80);
+      landing.style.display = 'none';
+      // Reproduce audio con gesto del usuario
+      bgm.currentTime = 0;
+      bgm.play().catch(()=>{});
+      updateFX();
+    }
+
+    startBtn.addEventListener('click', startPostal);
+    // También iniciar al pulsar en cualquier lugar de la pantalla inicial
+    landing.addEventListener('click', (ev) => {
+      if (ev.target === landing) startPostal();
+    });
+
+    // Confeti en clic/tap dentro de la postal
+    document.getElementById('card').addEventListener('click', (ev) => {
+      const x = ev.clientX ?? (window.innerWidth/2);
+      const y = ev.clientY ?? (window.innerHeight/2);
+      spawnBurst(x, y);
+    });
+  </script>
+</body>
+</html>
